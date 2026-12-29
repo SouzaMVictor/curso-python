@@ -16,6 +16,16 @@ class Personagem:
     def exibir_detalhes(self):
         return f"Nome: {self.get_nome()}\nVida: {self.get_vida()}\nNível: {self.get_nivel()}"
 
+    def atacar(self, alvo):
+        dano = self.__nivel * 2
+        alvo.receber_ataque(dano)
+        print(f"{self.get_nome()} atacou {alvo.get_nome()} e causou {dano} de dano!")
+
+    def receber_ataque(self, dano):
+        self.__vida -= dano
+        if self.__vida <= 0:
+            self.__vida = 0
+
 class Heroi(Personagem):
     def __init__(self, nome, vida, nivel, habilidade):
         super().__init__(nome, vida, nivel)
@@ -44,7 +54,7 @@ class Jogo:
     # classe orquestradora do jogo
     def __init__(self) -> None:
         self.heroi = Heroi(nome="Herói", vida=100, nivel=5, habilidade="Super Força")
-        self.inimigo = Inimigo(nome="Morcego", vida=20, nivel=1, tipo="Voador")
+        self.inimigo = Inimigo(nome="Morcego", vida=50, nivel=3, tipo="Voador")
 
     def iniciar_batalha(self):
         # fazer a gestão da batalha em turnos
@@ -55,7 +65,18 @@ class Jogo:
             print(self.inimigo.exibir_detalhes())
 
             input("\nPressione 'ENTER' para atacar")
-            escolha = input("\nEscolha 1 - Ataque Normal ou 2- Ataque Especial")
+            escolha = input("\nEscolha 1 - Ataque Normal\n2- Ataque Especial\n")
+
+            if escolha == '1':
+                self.heroi.atacar(self.inimigo)
+            else:
+                print("Escolha inválida.")
+
+
+        if self.heroi.get_vida() > 0:
+            print("Você venceu a batalha!")
+        else:
+            print("Você foi derrotado...")
 
 
 # criar instancia do jogo e iniciar batalha
